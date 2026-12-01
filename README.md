@@ -2,7 +2,13 @@
 
 Find your Guideflow folders and interactive demos from your AI agent. You need a Guideflow account and access to a workspace with MCP enabled.
 
-## Install
+## Install or connect
+
+For a direct connection, use `https://app.guideflow.com/v1/mcp` as the MCP server URL. Choose OAuth for sign-in and Streamable HTTP if your agent asks for a transport.
+
+### Claude (web and desktop)
+
+Open **Customize → Connectors → Add custom connector**. Name it **Guideflow**, paste the MCP server URL, and choose **Sign in now**. If your Claude organization manages connectors for you, ask an owner to add it. Then select **Guideflow → Connect**. [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
 ### Claude Code
 
@@ -27,16 +33,26 @@ codex mcp login guideflow
 
 [Codex plugin installation](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
 
-### GitHub Copilot CLI
+### OpenClaw
 
-Run these commands in your terminal.
+On your personal OpenClaw instance, install the plugin from GitHub. Review the source and permissions when OpenClaw asks for confirmation.
 
 ```sh
-copilot plugin marketplace add Guideflow/guideflow-mcp
-copilot plugin install guideflow@guideflow-marketplace
+openclaw plugins install guideflow --marketplace Guideflow/guideflow-mcp
 ```
 
-In a Copilot CLI session, run `/mcp auth guideflow` to sign in. [Copilot CLI plugin installation](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing)
+Enable OAuth sign-in for Guideflow and open the sign-in link that OpenClaw prints.
+
+```sh
+openclaw mcp set guideflow '{"url":"https://app.guideflow.com/v1/mcp","transport":"streamable-http","auth":"oauth"}'
+openclaw mcp login guideflow
+```
+
+[OpenClaw plugin installation](https://docs.openclaw.ai/cli/plugins/install) · [OpenClaw OAuth sign-in](https://docs.openclaw.ai/cli/mcp/transports#oauth-workflow)
+
+### ChatGPT
+
+On the web, open **Plugins**, choose **+ → Add custom MCP server**, and enter **Guideflow** and the MCP server URL. Select **OAuth**, choose **Create as a plugin**, and install it from your plugins. Your workspace must allow custom MCP servers. [ChatGPT custom MCP setup](https://developers.openai.com/api/docs/guides/custom-mcp-server)
 
 ## Connect your workspace
 
