@@ -1,8 +1,10 @@
 # Guideflow MCP plugin
 
-Find your Guideflow folders and interactive demos from Claude Code. You need a Guideflow account and access to a workspace with MCP enabled.
+Find your Guideflow folders and interactive demos from your AI agent. You need a Guideflow account and access to a workspace with MCP enabled.
 
 ## Install
+
+### Claude Code
 
 Run these commands inside a Claude Code session to install from GitHub.
 
@@ -11,13 +13,34 @@ Run these commands inside a Claude Code session to install from GitHub.
 /plugin install guideflow@guideflow-marketplace
 ```
 
-If Claude Code prompts you to load the plugin, run `/reload-plugins`.
+If Claude Code prompts you to load the plugin, run `/reload-plugins`. Then run `/mcp`, select Guideflow, and choose **Authenticate**.
+
+### Codex CLI
+
+Run these commands in your terminal.
+
+```sh
+codex plugin marketplace add Guideflow/guideflow-mcp
+codex plugin add guideflow@guideflow-marketplace
+codex mcp login guideflow
+```
+
+[Codex plugin installation](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
+
+### GitHub Copilot CLI
+
+Run these commands in your terminal.
+
+```sh
+copilot plugin marketplace add Guideflow/guideflow-mcp
+copilot plugin install guideflow@guideflow-marketplace
+```
+
+In a Copilot CLI session, run `/mcp auth guideflow` to sign in. [Copilot CLI plugin installation](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing)
 
 ## Connect your workspace
 
-1. In Claude Code, run `/mcp`, select Guideflow, and choose **Authenticate**.
-2. Sign in to Guideflow in your browser.
-3. Select your workspace and approve access.
+Sign in to Guideflow when your browser opens. Select your workspace and approve access.
 
 ## Try it
 
