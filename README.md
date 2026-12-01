@@ -2,13 +2,9 @@
 
 Find your Guideflow folders and interactive demos from your AI agent. You need a Guideflow account and access to a workspace with MCP enabled.
 
-## Install or connect
-
 For a direct connection, use `https://app.guideflow.com/v1/mcp` as the MCP server URL. Choose OAuth for sign-in and Streamable HTTP if your agent asks for a transport.
 
-### Claude (web and desktop)
-
-Open **Customize → Connectors → Add custom connector**. Name it **Guideflow**, paste the MCP server URL, and choose **Sign in now**. If your Claude organization manages connectors for you, ask an owner to add it. Then select **Guideflow → Connect**. [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+## CLI setup
 
 ### Claude Code
 
@@ -52,13 +48,23 @@ openclaw mcp login guideflow
 
 ### Google Antigravity
 
-Run this command with Antigravity CLI installed.
+Connect Guideflow directly from Antigravity CLI.
 
 ```sh
 agy mcp add guideflow https://app.guideflow.com/v1/mcp
 ```
 
 Open `/mcp` in an Antigravity CLI session to check the connection and follow the sign-in prompts. [Antigravity CLI MCP setup](https://antigravity.google/docs/mcp?tab=cli#antigravity-cli)
+
+Antigravity also supports `agy plugin install <repository-url>` and reads bundled MCP servers from `mcp_config.json`. Use `agy mcp add` above for the current Guideflow package, which uses `mcp.json`. [Antigravity plugin installer](https://antigravity.google/docs/marketplace/#install-from-your-shell-agy-plugin) · [Antigravity plugin format](https://antigravity.google/docs/build-plugins/#mcp-servers)
+
+## App and web setup
+
+### Claude (web and desktop)
+
+Open **Customize → Connectors → Add custom connector**. Name it **Guideflow**, paste the MCP server URL, and choose **Sign in now**. If your Claude organization manages connectors for you, ask an owner to add it. Then select **Guideflow → Connect**. [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+
+### Google Antigravity App
 
 In the Antigravity App, open **Customizations → Installed**. Under **MCP Servers**, select **Copy Config File Path** and open that file. Add the `guideflow` entry to `mcpServers` and keep any servers already listed.
 
