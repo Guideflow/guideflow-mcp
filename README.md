@@ -50,6 +50,22 @@ openclaw mcp login guideflow
 
 [OpenClaw plugin installation](https://docs.openclaw.ai/cli/plugins/install) · [OpenClaw OAuth sign-in](https://docs.openclaw.ai/cli/mcp/transports#oauth-workflow)
 
+### Google Antigravity
+
+In the Antigravity App, open **Customizations → Installed**. Under **MCP Servers**, select **Copy Config File Path** and open that file. Add the `guideflow` entry to `mcpServers` and keep any servers already listed.
+
+```json
+{
+  "mcpServers": {
+    "guideflow": {
+      "serverUrl": "https://app.guideflow.com/v1/mcp"
+    }
+  }
+}
+```
+
+Back in **MCP Servers**, select **Authenticate** next to Guideflow. Sign in to Guideflow in your browser. Paste the authorization code into Antigravity and select **Submit**. [Antigravity MCP setup](https://antigravity.google/docs/mcp#authenticate-a-server)
+
 ### ChatGPT
 
 On the web, open **Plugins**, choose **+ → Add custom MCP server**, and enter **Guideflow** and the MCP server URL. Select **OAuth**, choose **Create as a plugin**, and install it from your plugins. Your workspace must allow custom MCP servers. [ChatGPT custom MCP setup](https://developers.openai.com/api/docs/guides/custom-mcp-server)
