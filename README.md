@@ -58,6 +58,18 @@ Open `/mcp` in an Antigravity CLI session to check the connection and follow the
 
 Antigravity also supports `agy plugin install <repository-url>` and reads bundled MCP servers from `mcp_config.json`. Use `agy mcp add` above for the current Guideflow package, which uses `mcp.json`. [Antigravity plugin installer](https://antigravity.google/docs/marketplace/#install-from-your-shell-agy-plugin) · [Antigravity plugin format](https://antigravity.google/docs/build-plugins/#mcp-servers)
 
+### Grok Build (formerly Cursor)
+
+Add Guideflow from your terminal.
+
+```sh
+grok mcp add --transport http guideflow https://app.guideflow.com/v1/mcp
+```
+
+In a Grok Build session, open `/mcps`, select `guideflow`, and press `i` to sign in. [Grok Build CLI MCP setup](https://docs.grok.com/build/features/mcp-servers)
+
+If you use the legacy Cursor CLI, add the server to `~/.cursor/mcp.json` using the [desktop configuration below](#grok-build-desktop-formerly-cursor). Then run `cursor-agent mcp login guideflow`.
+
 ## App and web setup
 
 ### Claude (web and desktop)
@@ -79,6 +91,22 @@ In the Antigravity App, open **Customizations → Installed**. Under **MCP Serve
 ```
 
 Back in **MCP Servers**, select **Authenticate** next to Guideflow. Sign in to Guideflow in your browser. Paste the authorization code into Antigravity and select **Submit**. [Antigravity MCP setup](https://antigravity.google/docs/mcp#authenticate-a-server)
+
+### Grok Build desktop (formerly Cursor)
+
+Open or create `~/.cursor/mcp.json`. Add the `guideflow` entry to `mcpServers` and keep any servers already listed.
+
+```json
+{
+  "mcpServers": {
+    "guideflow": {
+      "url": "https://app.guideflow.com/v1/mcp"
+    }
+  }
+}
+```
+
+In the app, open **Customize → MCPs**, select Guideflow, and follow the sign-in prompt. [Grok Build desktop MCP setup](https://docs.grok.com/build/agents-window/mcp)
 
 ### ChatGPT
 
