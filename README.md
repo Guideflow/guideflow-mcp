@@ -48,15 +48,19 @@ openclaw mcp login guideflow
 
 ### Google Antigravity
 
-Connect Guideflow directly from Antigravity CLI.
+Choose one setup method. If you have access to the GitHub repository, install the plugin.
+
+```sh
+agy plugin install https://github.com/Guideflow/guideflow-mcp
+```
+
+You can also connect directly to the MCP server.
 
 ```sh
 agy mcp add guideflow https://app.guideflow.com/v1/mcp
 ```
 
-Open `/mcp` in an Antigravity CLI session to check the connection and follow the sign-in prompts. [Antigravity CLI MCP setup](https://antigravity.google/docs/mcp?tab=cli#antigravity-cli)
-
-Antigravity also supports `agy plugin install <repository-url>` and reads bundled MCP servers from `mcp_config.json`. Use `agy mcp add` above for the current Guideflow package, which uses `mcp.json`. [Antigravity plugin installer](https://antigravity.google/docs/marketplace/#install-from-your-shell-agy-plugin) · [Antigravity plugin format](https://antigravity.google/docs/build-plugins/#mcp-servers)
+In an Antigravity CLI session, open `/mcp`. Select `guideflow_guideflow` if you installed the plugin, or `guideflow` if you connected directly. Follow the sign-in prompts. [Antigravity plugin installation](https://antigravity.google/docs/marketplace/#install-from-your-shell-agy-plugin) · [Antigravity CLI MCP setup](https://antigravity.google/docs/mcp?tab=cli#antigravity-cli)
 
 ### Grok Build (formerly Cursor)
 

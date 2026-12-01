@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "guideflow",
+  "displayName": "Guideflow",
+  "version": "0.1.0",
+  "description": "Find folders and interactive demos in your connected Guideflow workspace. Browse accessible folders and look up details for individual demos.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Which Guideflow workspace am I connected to?",
+    "Show me my Guideflow folders.",
+    "Show me the interactive demos in my onboarding folder."
+  ],
+  "author": {
+    "name": "Guideflow",
+    "url": "https://www.guideflow.com/"
+  }
+}

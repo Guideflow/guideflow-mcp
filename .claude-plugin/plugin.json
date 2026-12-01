@@ -8,8 +8,15 @@
   },
   "license": "LicenseRef-Guideflow-Plugin-1.0",
   "repository": "https://github.com/Guideflow/guideflow-mcp",
-  "documentationUrl": "https://github.com/Guideflow/guideflow-mcp#readme",
+  "documentationUrl": "https://docs.guideflow.com/help",
   "supportUrl": "https://docs.guideflow.com/help",
   "privacyPolicyUrl": "https://www.iubenda.com/privacy-policy/62163346",
-  "mcpServers": "./mcp.json"
+  "termsOfServiceUrl": "https://www.guideflow.com/legal/terms-conditions",
+  "icon": "./assets/icon.png",
+  "mcpServers": {
+    "guideflow": {
+      "type": "http",
+      "url": "https://app.guideflow.com/v1/mcp"
+    }
+  }
 }

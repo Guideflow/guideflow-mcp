@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "guideflow": {
+      "serverUrl": "https://app.guideflow.com/v1/mcp"
+    }
+  }
+}

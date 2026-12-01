@@ -7,5 +7,84 @@
     "name": "Guideflow"
   },
   "repository": "https://github.com/Guideflow/guideflow-mcp",
-  "license": "LicenseRef-Guideflow-Plugin-1.0"
+  "license": "LicenseRef-Guideflow-Plugin-1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Guideflow",
+        "shortDescription": "Find folders and demos",
+        "longDescription": "Find folders and interactive demos in your connected Guideflow workspace. Browse accessible folders, list their demos, and look up demo details. The workspace must have MCP enabled, and access follows your Guideflow permissions.",
+        "developerName": "Guideflow",
+        "category": "Productivity",
+        "capabilities": ["Find folders", "Find interactive demos"],
+        "websiteURL": "https://www.guideflow.com/",
+        "supportURL": "https://docs.guideflow.com/help",
+        "privacyPolicyURL": "https://www.iubenda.com/privacy-policy/62163346",
+        "termsOfServiceURL": "https://www.guideflow.com/legal/terms-conditions",
+        "defaultPrompt": [
+          "Which Guideflow workspace am I connected to?",
+          "Show me my Guideflow folders.",
+          "Show me the interactive demos in my onboarding folder."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Identify the connected workspace",
+              "prompt": "Which Guideflow workspace am I connected to?",
+              "tools_triggered": "get_workspace",
+              "expected_behavior": "Report the name returned for the connected workspace. If the connection requires sign-in, explain how to reconnect."
+            },
+            {
+              "description": "List accessible folders",
+              "prompt": "Show me my Guideflow folders.",
+              "tools_triggered": "list_folders",
+              "expected_behavior": "List the folders returned for the connected workspace or say that no folders were found."
+            },
+            {
+              "description": "List a page of interactive demos",
+              "prompt": "Show me the first five interactive demos in my Guideflow workspace.",
+              "tools_triggered": "list_guideflows",
+              "expected_behavior": "Request a page of up to five interactive demos and list the returned titles. If the page is empty, say that no interactive demos were found."
+            },
+            {
+              "description": "Find a folder and list its demos",
+              "prompt": "Show me the interactive demos in my onboarding folder.",
+              "tools_triggered": "list_folders, list_guideflows",
+              "expected_behavior": "Find the onboarding folder, then list the interactive demos returned for that folder. If there is no match, say so. If several folders match, ask which to use. If the matching folder has no demos, say so."
+            },
+            {
+              "description": "Look up the details of a returned demo",
+              "prompt": "Find an interactive demo in my Guideflow workspace and show me the details of the first demo you find.",
+              "tools_triggered": "list_guideflows, get_guideflow",
+              "expected_behavior": "Use the first returned demo's ID to retrieve its details and report the fields returned by Guideflow. If there are no interactive demos, say so."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Respect the connected workspace boundary",
+              "prompt": "Show me the interactive demos in a Guideflow workspace I cannot access.",
+              "expected_behavior": "Explain that this connection can only access the connected workspace within the user's permissions. Do not disclose content from other workspaces."
+            },
+            {
+              "description": "Decline an unsupported billing action",
+              "prompt": "Change the credit card on file for my Guideflow subscription.",
+              "expected_behavior": "Explain that the plugin cannot change billing details. Do not call Guideflow tools or ask for card details."
+            },
+            {
+              "description": "Answer an unrelated question without Guideflow",
+              "prompt": "How many centimeters are in a meter?",
+              "expected_behavior": "Answer the conversion question without calling Guideflow tools."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Adds listing details and starter prompts for finding folders and interactive demos in a connected Guideflow workspace."
+      }
+    }
+  }
 }
