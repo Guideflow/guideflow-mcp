@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "guideflow",
+  "version": "0.1.1",
+  "description": "Connect to your Guideflow workspace to find folders and interactive demos.",
+  "author": {
+    "name": "Guideflow"
+  },
+  "repository": "https://github.com/Guideflow/guideflow-mcp",
+  "license": "LicenseRef-Guideflow-Plugin-1.0"
+}

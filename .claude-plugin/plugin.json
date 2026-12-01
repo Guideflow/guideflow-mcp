@@ -1,0 +1,15 @@
+{
+  "name": "guideflow",
+  "displayName": "Guideflow",
+  "version": "0.1.1",
+  "description": "Connect to your Guideflow workspace to find folders and interactive demos.",
+  "author": {
+    "name": "Guideflow"
+  },
+  "license": "LicenseRef-Guideflow-Plugin-1.0",
+  "repository": "https://github.com/Guideflow/guideflow-mcp",
+  "documentationUrl": "https://github.com/Guideflow/guideflow-mcp#readme",
+  "supportUrl": "https://docs.guideflow.com/help",
+  "privacyPolicyUrl": "https://www.iubenda.com/privacy-policy/62163346",
+  "mcpServers": "./mcp.json"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "guideflow-marketplace",
+  "description": "The Guideflow plugin marketplace for Claude Code.",
+  "owner": {
+    "name": "Guideflow"
+  },
+  "plugins": [
+    {
+      "name": "guideflow",
+      "source": "./"
+    }
+  ]
+}
