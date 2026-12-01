@@ -52,6 +52,14 @@ openclaw mcp login guideflow
 
 ### Google Antigravity
 
+Run this command with Antigravity CLI installed.
+
+```sh
+agy mcp add guideflow https://app.guideflow.com/v1/mcp
+```
+
+Open `/mcp` in an Antigravity CLI session to check the connection and follow the sign-in prompts. [Antigravity CLI MCP setup](https://antigravity.google/docs/mcp?tab=cli#antigravity-cli)
+
 In the Antigravity App, open **Customizations → Installed**. Under **MCP Servers**, select **Copy Config File Path** and open that file. Add the `guideflow` entry to `mcpServers` and keep any servers already listed.
 
 ```json
