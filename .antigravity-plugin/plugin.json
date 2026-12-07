@@ -3,12 +3,12 @@
   "name": "guideflow",
   "displayName": "Guideflow",
   "version": "0.1.0",
-  "description": "Create, edit, share, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your connected Guideflow workspace.",
+  "description": "Find folders and interactive demos in your connected Guideflow workspace. Browse accessible folders and look up details for individual demos.",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
-    "Which Guideflow workspace am I connected to, and what folders do I have?",
-    "Create an interactive demo named Onboarding Tour with a welcome overlay step.",
-    "Show me my recent Guideflow demos, videos, and 30-day workspace analytics."
+    "Which Guideflow workspace am I connected to?",
+    "Show me my Guideflow folders.",
+    "Show me the interactive demos in my onboarding folder."
   ],
   "author": {
     "name": "Guideflow",
