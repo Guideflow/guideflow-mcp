@@ -2,7 +2,7 @@
   "name": "guideflow",
   "displayName": "Guideflow",
   "version": "0.1.0",
-  "description": "Create, edit, share, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your Guideflow workspace.",
+  "description": "Connect to your Guideflow workspace to find folders and interactive demos.",
   "author": {
     "name": "Guideflow"
   },

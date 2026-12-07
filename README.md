@@ -1,6 +1,6 @@
 # Guideflow MCP plugin
 
-Create, edit, share, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your Guideflow workspace from your AI agent. You need a Guideflow account and access to a workspace with MCP enabled; available tools follow your Guideflow role and plan features.
+Find your Guideflow folders and interactive demos from your AI agent. You need a Guideflow account and access to a workspace with MCP enabled.
 
 For a direct connection, use `https://app.guideflow.com/v1/mcp` as the MCP server URL. Choose OAuth for sign-in and Streamable HTTP if your agent asks for a transport.
 
@@ -122,9 +122,9 @@ Sign in to Guideflow when your browser opens. Select your workspace and approve 
 
 ## Try it
 
-- “Which Guideflow workspace am I connected to, and what folders do I have?”
-- “Create an interactive demo named Onboarding Tour with a welcome overlay step.”
-- “Show me my recent Guideflow demos, videos, and 30-day workspace analytics.”
+- “Which Guideflow workspace am I connected to?”
+- “Show me my Guideflow folders.”
+- “Show me the interactive demos in my onboarding folder.”
 
 ## Help and license
 
