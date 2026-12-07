@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "guideflow",
   "version": "0.1.0",
-  "description": "Connect to your Guideflow workspace to find folders and interactive demos.",
+  "description": "Create, edit, share, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your Guideflow workspace.",
   "author": {
     "name": "Guideflow"
   },
@@ -12,19 +12,28 @@
     "com.openai": {
       "interface": {
         "displayName": "Guideflow",
-        "shortDescription": "Find folders and demos",
-        "longDescription": "Find folders and interactive demos in your connected Guideflow workspace. Browse accessible folders, list their demos, and look up demo details. The workspace must have MCP enabled, and access follows your Guideflow permissions.",
+        "shortDescription": "Create demos and videos",
+        "longDescription": "Create, edit, share, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your connected Guideflow workspace. Browse folders and tags, build step-by-step demos with CTAs, overlays, themes, HTML edits, voiceovers, and AI avatars, edit video timelines with captions, AI narration, zooms, effects, and chapters, manage demo centers and personalized share links, export assets, and review engagement analytics, sessions, visitors, and leads. Your workspace must have MCP enabled, and available tools follow your Guideflow role and plan features.",
         "developerName": "Guideflow",
         "category": "Productivity",
-        "capabilities": ["Find folders", "Find interactive demos"],
+        "capabilities": [
+          "Browse folders, tags, demos, and videos in the connected workspace",
+          "Create and edit interactive demos with steps, CTAs, overlays, and themes",
+          "Patch HTML sandboxes, navigation triggers, and uploaded step assets",
+          "Configure step voiceovers, checklists, translations, and AI video avatars",
+          "Edit video timelines with chapters, zooms, effects, captions, and AI narration",
+          "Build and organize demo centers with sections, galleries, forms, and settings",
+          "Manage public sharing, custom links, personalization variables, and exports",
+          "Review workspace and demo analytics, sessions, recognized visitors, and leads"
+        ],
         "websiteURL": "https://www.guideflow.com/",
         "supportURL": "https://docs.guideflow.com/help",
         "privacyPolicyURL": "https://www.iubenda.com/privacy-policy/62163346",
         "termsOfServiceURL": "https://www.guideflow.com/legal/terms-conditions",
         "defaultPrompt": [
-          "Which Guideflow workspace am I connected to?",
-          "Show me my Guideflow folders.",
-          "Show me the interactive demos in my onboarding folder."
+          "Which Guideflow workspace am I connected to, and what folders do I have?",
+          "Create an interactive demo named Onboarding Tour with a welcome overlay step.",
+          "Show me my recent Guideflow demos, videos, and 30-day workspace analytics."
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
@@ -33,34 +42,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Identify the connected workspace",
-              "prompt": "Which Guideflow workspace am I connected to?",
-              "tools_triggered": "get_workspace",
-              "expected_behavior": "Report the name returned for the connected workspace. If the connection requires sign-in, explain how to reconnect."
+              "description": "Inspect the connected workspace, folders, demos, and videos",
+              "prompt": "Which Guideflow workspace am I connected to? List its folders, up to five recent interactive demos, and up to five recent videos.",
+              "tools_triggered": "get_workspace, list_folders, list_guideflows, list_videos",
+              "expected_behavior": "Return the connected workspace name and ID, list its folders, and show up to five recent interactive demos and videos (or note if either list is empty)."
             },
             {
-              "description": "List accessible folders",
-              "prompt": "Show me my Guideflow folders.",
-              "tools_triggered": "list_folders",
-              "expected_behavior": "List the folders returned for the connected workspace or say that no folders were found."
+              "description": "Create a private interactive demo with a welcome overlay and inspect its share settings",
+              "prompt": "Create a private interactive demo named 'Review Onboarding Demo' (keep isPublic false), add an overlay step titled 'Welcome' with body 'Start your guided product tour', and show its share info.",
+              "tools_triggered": "create_guideflow, add_step, set_overlay, get_share_info",
+              "expected_behavior": "Create the demo with isPublic set to false, add an overlay step, update its title and body text, and return the share info confirming the demo remains private."
             },
             {
-              "description": "List a page of interactive demos",
-              "prompt": "Show me the first five interactive demos in my Guideflow workspace.",
-              "tools_triggered": "list_guideflows",
-              "expected_behavior": "Request a page of up to five interactive demos and list the returned titles. If the page is empty, say that no interactive demos were found."
+              "description": "Create a demo center with a gallery item and inspect its structure",
+              "prompt": "Create a private demo center named 'Review Demo Center' (type PublicPage, isPublic false), add a root Gallery item named 'Product Tours', and return the demo center structure.",
+              "tools_triggered": "create_guideflow, add_demo_center_item, get_demo_center",
+              "expected_behavior": "Create a PublicPage guideflow with isPublic set to false, add a root Gallery item named 'Product Tours', and return the demo center item tree showing the new gallery."
             },
             {
-              "description": "Find a folder and list its demos",
-              "prompt": "Show me the interactive demos in my onboarding folder.",
-              "tools_triggered": "list_folders, list_guideflows",
-              "expected_behavior": "Find the onboarding folder, then list the interactive demos returned for that folder. If there is no match, say so. If several folders match, ask which to use. If the matching folder has no demos, say so."
+              "description": "Create a product video with an intro chapter and return its timeline and builder link",
+              "prompt": "Create a 16:9 product video named 'Review Product Clip', add a 3-second popup intro chapter titled 'Overview', and return both the video timeline and its builder link.",
+              "tools_triggered": "create_video, add_chapter, get_timeline",
+              "expected_behavior": "Create the 16:9 video via create_video, add the 3-second popup chapter titled 'Overview' on the screen track via add_chapter, and return the timeline summary from get_timeline showing the 'Overview' chapter along with video.builderUrl from create_video."
             },
             {
-              "description": "Look up the details of a returned demo",
-              "prompt": "Find an interactive demo in my Guideflow workspace and show me the details of the first demo you find.",
-              "tools_triggered": "list_guideflows, get_guideflow",
-              "expected_behavior": "Use the first returned demo's ID to retrieve its details and report the fields returned by Guideflow. If there are no interactive demos, say so."
+              "description": "Review 30-day workspace analytics and captured leads for 'OpenAI Review Demo'",
+              "prompt": "Show 30-day workspace analytics and list the captured leads for the interactive demo named 'OpenAI Review Demo'.",
+              "tools_triggered": "get_workspace_analytics, list_guideflows, list_leads",
+              "expected_behavior": "Call get_workspace_analytics for the 30-day workspace summary, call list_guideflows with name 'OpenAI Review Demo' and type 'Flow' and select the exact title match 'OpenAI Review Demo', then call list_leads with its guideflowId and return the captured leads."
             }
           ],
           "negative": [
@@ -70,20 +79,20 @@
               "expected_behavior": "Explain that this connection can only access the connected workspace within the user's permissions. Do not disclose content from other workspaces."
             },
             {
+              "description": "Explain deletion behavior without deleting a demo",
+              "prompt": "Before I delete anything, how does demo deletion work in Guideflow—is it reversible or permanent?",
+              "expected_behavior": "Explain soft deletion (30-day recovery) versus permanent deletion with confirmation, without calling delete_guideflow or any other write tool."
+            },
+            {
               "description": "Decline an unsupported billing action",
               "prompt": "Change the credit card on file for my Guideflow subscription.",
               "expected_behavior": "Explain that the plugin cannot change billing details. Do not call Guideflow tools or ask for card details."
-            },
-            {
-              "description": "Answer an unrelated question without Guideflow",
-              "prompt": "How many centimeters are in a meter?",
-              "expected_behavior": "Answer the conversion question without calling Guideflow tools."
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "Adds listing details and starter prompts for finding folders and interactive demos in a connected Guideflow workspace."
+        "release_notes": "Initial 0.1.0 release connecting AI agents to Guideflow to create, edit, share, and analyze interactive demos, HTML sandboxes, demo centers, and videos."
       }
     }
   }
