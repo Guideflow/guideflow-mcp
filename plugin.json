@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "guideflow",
   "version": "0.1.0",
-  "description": "Create, edit, share, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your Guideflow workspace.",
+  "description": "Create, edit, publish, delete, and analyze Guideflow demos, sandboxes, demo centers, and videos; change public/password access and share links; configure lead webhooks; and view leads.",
   "author": {
     "name": "Guideflow"
   },
@@ -13,18 +13,18 @@
       "interface": {
         "displayName": "Guideflow",
         "shortDescription": "Create demos and videos",
-        "longDescription": "Create, edit, share, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your connected Guideflow workspace. Browse folders and tags, build step-by-step demos with CTAs, overlays, themes, HTML edits, voiceovers, and AI avatars, edit video timelines with captions, AI narration, zooms, effects, and chapters, manage demo centers and personalized share links, export assets, and review engagement analytics, sessions, visitors, and leads. Your workspace must have MCP enabled, and available tools follow your Guideflow role and plan features.",
+        "longDescription": "Create, edit, publish, share, delete, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your connected Guideflow workspace. Browse folders, tags, demos, and videos; build step-by-step demos with CTAs, overlays, checklists, themes, HTML edits, and in-product step voiceovers and presenter overlays; and edit video timelines with chapters, zooms, effects, captions, and AI narration. Publish demos and rendered product videos, change access by toggling public sharing, setting or clearing link passwords, and managing custom personalized share links, and configure lead-capture forms on demo overlays and Demo Centers with webhook URLs that send submitted leads to your endpoint (plus store optional webhook URLs on overlay surveys). Move demos and videos to trash or permanently delete demos with confirmation, delete or remove steps, timeline clips, demo center items, CTAs, checklist items, effects, step voiceovers, step avatars, custom links, themes, and variables, and review 30-day analytics, sessions, visitors, and leads. Tools cannot make payments or change subscription billing. Your workspace must have MCP enabled, and actions follow your Guideflow role and plan features.",
         "developerName": "Guideflow",
         "category": "Productivity",
         "capabilities": [
-          "Browse folders, tags, demos, and videos in the connected workspace",
-          "Create and edit interactive demos with steps, CTAs, overlays, and themes",
+          "Browse folders, tags, demos, videos, and 30-day analytics, visitors, and leads",
+          "Create and edit demos and demo centers with steps, CTAs, overlays, galleries, and themes",
           "Patch HTML sandboxes, navigation triggers, and uploaded step assets",
-          "Configure step voiceovers, checklists, translations, and AI video avatars",
+          "Add in-product step voiceovers, subtitles, translations, and step presenter overlays",
           "Edit video timelines with chapters, zooms, effects, captions, and AI narration",
-          "Build and organize demo centers with sections, galleries, forms, and settings",
-          "Manage public sharing, custom links, personalization variables, and exports",
-          "Review workspace and demo analytics, sessions, recognized visitors, and leads"
+          "Publish demos and rendered videos, and change public, password, and custom-link access",
+          "Configure lead-capture forms on overlays and Demo Centers that send lead webhooks",
+          "Delete or remove demos, videos, steps, clips, items, CTAs, effects, voiceovers, avatars, links, themes, and variables"
         ],
         "websiteURL": "https://www.guideflow.com/",
         "supportURL": "https://docs.guideflow.com/help",

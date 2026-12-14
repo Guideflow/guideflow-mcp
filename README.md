@@ -1,8 +1,17 @@
 # Guideflow MCP plugin
 
-Create, edit, share, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your Guideflow workspace from your AI agent. You need a Guideflow account and access to a workspace with MCP enabled; available tools follow your Guideflow role and plan features.
+Create, edit, publish, share, delete, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your Guideflow workspace from your AI agent. You need a Guideflow account and access to a workspace with MCP enabled; available tools follow your Guideflow role and plan features.
 
 For a direct connection, use `https://app.guideflow.com/v1/mcp` as the MCP server URL. Choose OAuth for sign-in and Streamable HTTP if your agent asks for a transport.
+
+## What these tools can do
+
+- **Browse & inspect:** View workspace details, folders, tags, interactive demos, steps, HTML sandboxes, demo centers, video timelines, share settings, and 30-day analytics, sessions, visitors, and captured leads.
+- **Create & edit:** Build and update demos, steps, CTAs, hotspots, overlays, checklists, themes, HTML sandboxes, demo centers, and product video timelines (chapters, zooms, effects, captions, and AI narration). Step voiceovers and presenter overlays attach directly inside your demo steps or video timeline — no standalone AI-generated audio or avatar download links are returned.
+- **Publish & change access:** Publish demos and rendered product videos, turn public sharing on or off, set or clear link passwords, and create, update, enable, disable, or delete custom personalized share links.
+- **Send lead-capture webhooks:** Configure lead-capture forms on demo overlays and Demo Centers with webhook URLs that send submitted visitor leads to your configured endpoint, and store optional webhook URLs on overlay surveys.
+- **Delete or remove content:** Move demos and videos to trash or permanently delete demos with confirmation, and delete or remove steps, timeline clips, demo center items, CTAs, checklist items, effects, step voiceovers, step avatars, custom share links, saved themes, and variables.
+- **No payments or billing changes:** Tools cannot view payment cards, make payments, or change subscription billing.
 
 ## CLI setup
 
