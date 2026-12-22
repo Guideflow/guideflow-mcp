@@ -5,18 +5,20 @@ description: Check a Guideflow demo against the live product in the user's own b
 
 # Update a guideflow from the live product
 
-You compare each step of a guideflow with the live product, show the user what
-changed, and update the steps the user agrees to update.
+You go through the steps of a guideflow on the live product, in their order,
+find out which steps changed, show the user what changed, and update the steps
+that need it.
 
 You need two things. If one is missing, say so and stop.
 
-- The **Guideflow MCP connector**. Always: `get_workspace`, `list_steps`,
-  `get_step`. To update steps (for admins of a workspace with step updates):
-  `get_step_update`, `apply_step_update`, `reject_step_update`,
-  `undo_step_update`. Without them you can check the steps and report, but not
-  update them.
-- A **browser tool** that can open pages in the user's browser, run JavaScript
-  on a page and take a screenshot.
+- The **Guideflow MCP connector** with `get_workspace`, `list_steps`,
+  `get_step`, `get_step_update`, `apply_step_update`, `reject_step_update` and
+  `undo_step_update`. The step update tools are for admins of a workspace
+  with step updates. Without them you can only check the steps by eye and
+  report (section 3, without the capture); say so to the user.
+- A **browser tool** that can open pages in the user's browser, click, run
+  JavaScript on a page and take a screenshot. The user must have the Guideflow
+  extension in this browser.
 
 Work in the workspace of the connector (`get_workspace`). If the user names
 another workspace and the tools have a `workspaceId` field, pass that id to
@@ -25,37 +27,51 @@ every Guideflow call.
 ## Rules
 
 - Work only on the guideflow the user named.
-- Never type a password, a code or any other secret. If the product shows a
-  sign-in page, stop and ask the user to sign in.
-- Never change a step before the user says yes to that step.
+- **Never click in the product without a yes for that click.** A click in the
+  live product does what it does for real: it can save, send, pay or delete.
+  This is true in both modes (section 0). Ask before every click, name the
+  element and the page, and say what the click is likely to do.
+- Never type into the product. Not a password, not a code, not form data. When
+  a step needs text in a field, ask the user to type it and to tell you when it
+  is done.
 - Never call `publish_guideflow`. The user reviews and publishes.
 - Send edits to one guideflow one at a time. Wait for each call to finish.
 - Do not start a recording with the Guideflow extension. The one exception is
-  the capture page from section 5: it captures one step, in one tab, after the
-  user said yes to that step.
-- A new image shows everything on the page. Before a step gets one, tell the
-  user if it shows:
-  - personal data that was not on the old image (names, emails, amounts);
-  - state of the user's own session that was not on the old image (items in a
-    cart, open menus, filters, test data).
+  the capture page (section 4): it captures one step, in one tab.
+- A new image shows everything on the page. Before a step gets one, check if
+  it shows personal data or state of the user's own session that was not on
+  the old image (names, emails, amounts, items in a cart, open menus, test
+  data). Such a step is never updated without a yes for it, also in automatic
+  mode.
 - The id of a tab is the id your browser tool gives for it. If a tab id stops
   working, read the list of tabs again.
 - "Window" is the whole browser window, with tabs and the address bar. "Page
-  area" is the part that shows the page: `innerWidth` × `innerHeight`. A resize
-  call of a browser tool sets the window. The sizes of a step are page areas.
-- Before your first resize, read `outerWidth` and `outerHeight` of the window
-  and keep them: you need them to put the window back.
-- Judge an image by the image file. A screenshot made by your browser tool can
-  have the tool's own cursor or frame drawn on it; the image file has not.
+  area" is the part that shows the page: `innerWidth` × `innerHeight`. The
+  sizes of a step are page areas.
+- Decide by the comparison of the server (section 3), not by how the
+  screenshots look to you. Use your own eyes only to explain what changed.
 
-## The order of work
+## 0. Ask first
 
-1. Read the guideflow (section 1).
-2. Look at the steps in the browser (section 2) and decide (section 3).
-3. Report and ask (section 4).
-4. Update the steps the user agreed to with a capture by the extension
-   (section 5).
-5. Clean up and give the final report (section 6).
+Before anything else, tell the user these things and ask two questions in one
+message:
+
+- You will go through the steps in their order, as a person would. To get
+  from one step to the next you click the element of the step, and you ask
+  before every click.
+- For each step the Guideflow extension makes a capture: the browser window
+  gets the size the step was recorded at for a few seconds and then goes back.
+  The mark of the browser agent on the page is hidden for those seconds.
+- A capture changes nothing in the guideflow until it is applied, and an
+  applied update can be undone.
+
+1. **Mode.** *Manual*: for each changed step you show the change and the user
+   says yes or no. *Automatic*: you apply the updates of changed steps
+   yourself and show all of them at the end. Clicks need a yes in both modes.
+2. **Start.** May you start? An earlier "update this guideflow" is not a yes
+   to the points above.
+
+If the user does not choose, use the manual mode.
 
 ## 1. Read the guideflow
 
@@ -65,195 +81,177 @@ every Guideflow call.
    - `details.browserBar.url` — the page the step was recorded on;
    - `details.target` — the recorded element: `tag`, `text`, `attributes`,
      `selector`, `bounds`, `viewport`.
-3. Leave out overlay steps and steps without `details.browserBar.url`.
-4. A step with `hasHtml: true` is a snapshot of the page, not an image. Check
-   it like the others.
+3. Overlay steps and steps without `details.browserBar.url` are not checked,
+   but you go on to the next step after them.
+4. Before your first resize, read `outerWidth` and `outerHeight` of the window
+   and keep them: you need them at the end.
 
-## 2. Open each step on the live product
+## 2. Go through the steps in their order
 
-Steps on the same page share one visit: open the page once.
+The state of the product builds up from step to step: a filter, an item in a
+cart, an open dialog. So you reach each step from the step before it, as the
+user did when they recorded it. Open a page by its address only for the first
+step, and when the way through the steps is broken (see below).
 
-1. Open `details.browserBar.url` in a new tab.
-2. If the page asks to sign in, stop and ask the user to sign in.
-3. Make the page area the size of `details.target.viewport` (or
-   `step.width` × `step.height` when there is no target). Resize the window,
-   wait a second, then read `innerWidth` and `innerHeight` again: trust these
-   numbers, not the answer of the resize call. If the page area is not the
-   recorded size, say so in the report and do not compare the place of the
-   element: at another size it moves only because the window is wider.
-4. Wait until the page has finished loading. No spinners, no empty tables.
-5. Find the element with JavaScript:
-   - try each selector from `details.target.selector` (split by `, `), the
-     first one first;
-   - if there is no selector or none matches, try the `id` or the `data-test`
-     value from `details.target.attributes` (a JSON text: parse it first);
-   - then look for an element with the same `tag` and the same visible `text`.
+1. Open `details.browserBar.url` of the first step in a new tab. If the page
+   asks to sign in, stop and ask the user to sign in.
+2. For each step, in order:
+   1. Wait until the page has finished loading: no spinners, no empty tables.
+   2. Check that the address of the tab is the step's `details.browserBar.url`
+      (the path, without the query). If it is not, the way through the steps
+      is broken: say so, and ask if you may open the step's address directly.
+      Say that the state of the earlier steps can then be missing.
+   3. Find the element (section 2.1) and check the step (section 3).
+   4. Go to the next step: ask for a yes to click this step's element, then
+      click it once, on the element you found. If the user says no, open the
+      next step's address directly, and say in the report that this step was
+      reached without the click. If the next step needs text in a field, ask
+      the user to type it (Rules).
+3. Keep the product tab: the capture page (section 4) brings its own tab to
+   the front, so switch back to the product tab before the next click.
 
-   Count what each try finds (`querySelectorAll`). Take a try only when it
-   finds exactly one element. A page can repeat an `id` or a `data-test`, for
-   example in every row of a list. When a try finds more than one, do not
-   pick one of them by its text: the text of the step's element may be the
-   very thing that changed, and another of them may still have the old text.
-   Go on to the next try. When no try gives exactly one element, the result
-   is "Element missing", and say in the report that the page has several
-   elements that look like it. An element found only by the last try (tag
-   and text) is a guess: say so in the report.
-6. Read its box with `getBoundingClientRect()` and its visible text, and read
-   `innerWidth` and `innerHeight` of the page.
-7. Look at the old image: open `step.imageUrl` in another tab, take a
-   screenshot, close that tab. The browser shows a large image scaled down, so
-   do not measure places on this screenshot.
+### 2.1 Find the element
 
-## 3. Decide for each step
+Find it with JavaScript:
+
+- try each selector from `details.target.selector` (split by `, `), the first
+  one first;
+- if there is no selector or none matches, try the `id` or the `data-test`
+  value from `details.target.attributes` (a JSON text: parse it first);
+- then look for an element with the same `tag` and the same visible `text`.
+
+Count what each try finds (`querySelectorAll`). Take a try only when it finds
+exactly one element. A page can repeat an `id` or a `data-test`, for example in
+every row of a list. When a try finds more than one, do not pick one of them by
+its text: the text of the step's element may be the very thing that changed.
+Go on to the next try. When no try gives exactly one element, the result is
+"Element missing"; say that the page has several elements that look like it.
+An element found only by the last try (tag and text) is a guess: say so.
+
+Keep the selector that found it: the capture needs it. It must find the
+element in the main page: an element inside a frame or a shadow root cannot be
+captured, and such a step can only be checked by eye.
+
+## 3. Check a step
+
+1. "Element missing" and "Page not reachable" (the page does not open, or opens
+   another page) need no capture: the user must re-record the step or pick
+   another element.
+2. Otherwise capture the step (section 4) and read `comparison` from
+   `get_step_update`. It is measured by the server, by pixels and by the HTML,
+   not seen:
+   - `screenshot.changedPercent` — how much of the window changed, 0–100;
+     `screenshot.changedArea` — where, in percent of the window;
+   - for a step recorded as HTML, `html.addedTexts`, `html.removedTexts` and
+     `html.stylesChanged`;
+   - a part that is `null` could not be compared: then decide by eye and say so.
+3. Decide:
 
 | Result | When |
 |---|---|
-| Up to date | The element is found, has the same text, is at about the same place, and the page looks like the step image. |
-| Looks different | The element is fine, but the page around it changed (theme, layout, new blocks, other data). |
-| Element changed | The element is found, but its text changed or it moved. |
-| Element missing | The page opens, but the element is not on it. |
-| Page not reachable | The page does not open, or opens another page. |
+| Up to date | `changedPercent` is below 1, and for an HTML step no text was added or removed and the styles did not change. |
+| Only data changed | Everything that changed is data of the user's session: the added and removed texts are numbers, dates, times, names or counts, and the changed area is where they are. |
+| Changed | Anything else: the layout, the texts of the interface, the styles, the element. |
+| Element missing | See above. |
+| Page not reachable | See above. |
 
-Compare the place of the element only when the page area has the recorded
-size. An old image with a loading spinner or without the element is out of
-date even when the live page is fine.
+4. Then:
+   - **Up to date**: call `reject_step_update`. The proposal and its files are
+     removed.
+   - **Only data changed**: manual mode: show it and ask (section 5).
+     Automatic mode: do not apply; list it in the report.
+   - **Changed**: manual mode: show it and ask (section 5). Automatic mode:
+     apply it (section 5, step 3), unless it shows personal data (Rules).
 
-## 4. Report and ask
+## 4. Capture a step
 
-Show one table: step number, result, what changed in a few words. Say what in
-the user's session would get into a new image (see Rules): report it and let
-the user clean it; do not change the state of the product yourself. Then ask
-which steps to update. Do not update "Element missing" or "Page not reachable"
-steps: the user must re-record them or pick another element.
-
-## 5. Update a step with a capture by the extension
-
-Use this way when the connector has `get_step_update`. The Guideflow
-extension stores the screenshot, the full description of the element
-(selectors, attributes, text) and, for a step recorded as HTML, a new snapshot
-of the page. The result is a proposal: nothing changes in the guideflow until
-you apply it, and an applied update can be undone.
-
-The extension captures the tab where you checked the step, with the user's own
-session. The user must have the Guideflow extension in this browser and be an
-admin of the workspace.
-
-The capture works also when you could not resize the window: the extension
-sets the page area to the recorded size itself.
+The Guideflow extension captures the product tab with the user's own session:
+the screenshot, the full description of the element and, for a step recorded
+as HTML, a new snapshot of the page. The result is a proposal with a number.
 
 **The screen must be big enough.** The window must fit on the screen with the
 page area at the recorded size plus the bars of the browser (about 150 px of
-height). On a smaller screen the page area comes out smaller (for example
-1440 × 806 for a step recorded at 1440 × 810). For a step with a screenshot
-Guideflow refuses a capture at any size that is not the recorded one: the
-capture page shows `failed` with a text about another size. If the screen is
-too small, tell the user before the capture and ask them to move the browser
-to a bigger screen. For a step recorded as HTML only the width must be the
-recorded one: a lower page area is accepted, and the step gets the new height.
+height). For a step with a screenshot Guideflow refuses a capture at any other
+size; the capture page then shows `failed` with a text about another size. Ask
+the user to move the browser to a bigger screen. For a step recorded as HTML
+only the width must be the recorded one.
 
-When the capture ends, the extension puts the window back as it was: its
-place, its size, and full screen if it was in full screen.
-
-Before you start, tell the user these things and wait for a yes. An earlier
-"update this step" is not a yes to them. If the user has not yet said yes to
-the step, ask for that in the same message. Pick the selector (step 2 below)
-first, so the message can name it.
-
-- The browser window gets the size the step was recorded at for the time of
-  the capture.
-- The mark of the browser agent on the page is hidden for a few seconds.
-
-The mouse cursor does not get into the capture, so you do not have to move
-it away.
-
-Then:
-
-1. Keep the tab from section 2 open, on the screen of the step, with the
-   element on the page. Its tab id is the one your browser tool uses. The page
-   must be on the same site the step was recorded on: Guideflow refuses a
-   capture on another site.
-2. Pick one CSS selector for the element. It must match exactly one element in
-   this tab right now, and that element must be the one of the step. Take a
-   part of `details.target.selector`, or build `#<id>` from the `id` in
-   `details.target.attributes`. The selector must find the element in the main
-   page: an element inside a frame or a shadow root cannot be captured this
-   way.
-3. Open the capture page of Guideflow in another tab:
+1. Open the capture page of Guideflow in another tab:
 
    `<Guideflow app>/<workspaceId>/settings/step-capture?flowId=<guideflowId>&slideId=<stepId>&tabId=<tab id>&selector=<selector, URL-encoded>`
 
    `<Guideflow app>` is `https://app.guideflow.com`, unless the user opens
    Guideflow at another address. If the page asks to sign in, stop and ask the
-   user to sign in.
-4. Wait until the page has loaded: the button `data-testid="start-capture"` is
-   on it. Read `capture-flow`, `capture-step`, `capture-tab` and
-   `capture-element` (all `data-testid`) and check that they are the guideflow,
-   the step, the tab and the selector you mean. `capture-bad-link` on the page
-   means the address is wrong. Then click the button (a click with JavaScript
-   is fine). Nothing starts before it is pressed.
-5. The element with `data-testid="capture-status"` has `data-status`: `ready`
-   before the click, `capturing` after it, then `proposed` or `failed`. Wait
-   for one of the last two. It takes about 10 seconds; stop waiting after
+   user to sign in. Reuse this tab for the next steps: change its address.
+2. Wait for the button `data-testid="start-capture"`. Check that
+   `capture-flow`, `capture-step`, `capture-tab` and `capture-element` (all
+   `data-testid`) are the guideflow, the step, the tab and the selector you
+   mean. `capture-bad-link` means the address is wrong. Click the button (a
+   click with JavaScript is fine). This click is in Guideflow, not in the
+   product: it needs no yes of its own.
+3. `data-testid="capture-status"` has `data-status`: `capturing`, then
+   `proposed` or `failed`. It takes about 10 seconds; stop waiting after
    2 minutes.
-   - `failed`: read the text in `data-testid="capture-failure"`, tell it to the
-     user and stop for this step. Do not press the button a second time
-     without a change (for example, the tab was on another screen).
+   - `failed`: read `data-testid="capture-failure"`, tell it to the user and
+     check this step by eye. Do not press the button again without a change.
    - `proposed`: read the number in `data-testid="proposal-id"`.
-6. Call `get_step_update` with this number. Check that `guideflowId` and
+4. Call `get_step_update` with this number. Check that `guideflowId` and
    `stepId` are the ones you asked for and the status is `PROPOSED`.
-7. Look at `proposedImageUrl` yourself. Give the user both images
-   (`previousImageUrl`, `proposedImageUrl`; links are enough) and a short list
-   of what differs. Say what the new image shows from the user's session or of
-   personal data (see Rules). An image two times wider than the step is
-   normal: it comes from a screen with double density.
-8. Call `apply_step_update` when the user says yes, `reject_step_update` when
-   the user says no. Do not leave a proposal open. Keep the product tab open
-   until then: a new capture can be needed. `CONFLICT` on apply means the
-   screenshot or the HTML of the step was changed after the capture: capture
-   the step again, do not retry the apply.
-9. After an apply, call `get_step` and check:
+
+## 5. Show a change and apply it
+
+1. **Show it on one picture.** The capture page now shows the old and the new
+   screenshot side by side (`data-testid` `update-previous-image` and
+   `update-proposed-image`). When `screenshot.changedArea` is set, draw it on
+   the new screenshot with JavaScript: a red frame, absolutely placed in the
+   parent of the image, at `left: x%`, `top: y%`, `width: width%`,
+   `height: height%` of the image. Scroll so both images are in view and take
+   a screenshot of this tab. Give the user this picture and, in a few words,
+   what changed: the texts from `comparison.html`, and what you see in the
+   frame. Give both image links too (`previousImageUrl`, `proposedImageUrl`).
+2. Manual mode: ask yes or no for this step. A no is `reject_step_update`.
+3. Call `apply_step_update`. `CONFLICT` means the screenshot or the HTML of the
+   step was changed after the capture: capture the step again, do not retry.
+4. Call `get_step` and check:
    - `step.imageUrl` is the `proposedImageUrl`;
-   - the hotspot moved with the element. `details.target.bounds` is in pixels
-     of the page area, the place in `details.ctas` is in percent of it: the
-     shift of `ctas[].y` × `viewport.height` / 100 is the shift of `bounds.y`,
-     and the same for `x` with the width;
-   - `step.width` × `step.height` is the size the step had before.
+   - the hotspot moved with the element: `details.target.bounds` is in pixels
+     of the page area, the place in `details.ctas` is in percent of it;
+   - `step.width` is the width the step had before.
 
-   Give the user the number of the update: it is needed for an undo.
+Do not leave a proposal open: each one is applied or rejected. Keep the number
+of every applied update: it is needed for an undo.
 
-### Put the old step back
+### Put a step back
 
-Only for an update that was applied. The user must know that an undone update
-cannot be applied again and a new capture is needed for that. If you said it
-before the user asked for the undo, do not ask again.
+Only for an applied update. An undone update cannot be applied again; a new
+capture is needed for that.
 
 1. Call `undo_step_update` with the number of the update.
 2. `CONFLICT` means the step was changed after the update. Say so and leave the
    step as it is. Do not retry: the answer will be the same.
-3. Call `get_step` and check that the image, the size of the step,
-   `details.target.bounds` and the hotspot are the old ones.
+3. Call `get_step` and check that the image, `details.target.bounds` and the
+   hotspot are the old ones.
 
-If an update fails, say at which call and with which error. Do not retry the
-same call more than once.
+If a call fails, say which call and which error. Do not retry the same call
+more than once.
 
 ## 6. Clean up and report
 
 Clean up:
 
 - If the size of the window changed, set the size you read at the start with
-  your browser tool, before you close the last tab. A window that was in full
-  screen or maximized cannot be put back this way: say so.
-- Close every tab you opened: product pages, the capture page, old images. An
-  empty list of tabs after that, or an answer that the group of tabs is gone,
-  is normal.
-- No proposal stays open: each one is applied or rejected.
+  your browser tool. A window that was in full screen or maximized cannot be
+  put back this way: say so.
+- Close every tab you opened: product pages and the capture page.
+- No proposal stays open.
 
 Final report:
 
-- A table: step, result, updated or not. Write "applied, then undone" for a
-  step you put back, and say that it is still out of date.
+- A table: step, result, updated or not, and how the step was reached (by the
+  click of the step before, or by its address).
+- In automatic mode: the picture of section 5 for each step you applied.
 - The numbers of the updates you applied. Mark the ones you undid.
-- What you could not do and why.
-- What stays after you: rejected and undone updates with their images, a
-  changed window.
+- What you could not do and why, and the steps that wait for the user (only
+  data changed, personal data, element missing, page not reachable).
+- What the clicks did in the product, as far as you could see it.
 - A reminder that the guideflow is not published.

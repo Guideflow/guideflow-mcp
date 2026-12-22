@@ -130,7 +130,7 @@ Sign in to Guideflow when your browser opens. Select your workspace and approve 
 
 ### Update a guideflow from the live product
 
-[`skills/update-guideflow`](skills/update-guideflow/SKILL.md) teaches your agent to compare each step of a guideflow with the live product in your own browser. The agent shows you what changed and updates only the steps you agree to. The Guideflow extension captures each update, and you can undo it. The agent never publishes the guideflow.
+[`skills/update-guideflow`](skills/update-guideflow/SKILL.md) teaches your agent to go through the steps of a guideflow on the live product in your own browser, in their order, and to update the steps that changed. Guideflow compares each new capture with the step by pixels and by HTML, so the result does not depend on how well your model sees. Choose the manual mode to say yes or no to each change, or the automatic mode to get all changes in one report at the end. Either way the agent asks before every click in your product, never types into it, never publishes the guideflow, and every update can be undone.
 
 You need:
 
