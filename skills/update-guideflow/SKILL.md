@@ -48,7 +48,7 @@ every Guideflow call.
 - "Window" is the whole browser window, with tabs and the address bar. "Page
   area" is the part that shows the page: `innerWidth` × `innerHeight`. The
   sizes of a step are page areas.
-- Decide by the comparison of the server (section 3), not by how the
+- Decide by the comparison of Guideflow (section 3), not by how the
   screenshots look to you. Use your own eyes only to explain what changed.
 
 ## 0. Ask first
@@ -138,19 +138,27 @@ captured, and such a step can only be checked by eye.
    another page) need no capture: the user must re-record the step or pick
    another element.
 2. Otherwise capture the step (section 4) and read `comparison` from
-   `get_step_update`. It is measured by the server, by pixels and by the HTML,
-   not seen:
-   - `screenshot.changedPercent` — how much of the window changed, 0–100;
-     `screenshot.changedArea` — where, in percent of the window;
-   - for a step recorded as HTML, `html.addedTexts`, `html.removedTexts` and
-     `html.stylesChanged`;
-   - a part that is `null` could not be compared: then decide by eye and say so.
+   `get_step_update`. Guideflow measures it, it is not seen by a model:
+   - `screenshot.changedArea` — where the window changed, in percent of the
+     window; `null` when nothing changed;
+     `screenshot.changedPercent` — how much of the window changed, 0–100. Do not
+     decide by this number: one changed word is far below 1;
+   - for a step recorded as HTML, `html`: `addedTexts`, `removedTexts`,
+     `addedElements`, `removedElements` and `changedStyles` (the element, the
+     CSS property, its value before and after). A list has at most 30 items; the
+     counts (`addedTextCount`, `changedStyleCount` and so on) say how many there
+     are;
+   - `screenshot` or `html` itself is `null` when it could not be compared: then
+     decide this part by eye and say so. It does not mean "no change".
+   - When only `changedStyles` has items and `screenshot.changedArea` is `null`,
+     a stylesheet may not have loaded during the comparison. Capture the step
+     once more and decide by the second result.
 3. Decide:
 
 | Result | When |
 |---|---|
-| Up to date | `changedPercent` is below 1, and for an HTML step no text was added or removed and the styles did not change. |
-| Only data changed | Everything that changed is data of the user's session: the added and removed texts are numbers, dates, times, names or counts, and the changed area is where they are. |
+| Up to date | `screenshot.changedArea` is `null`, and for an HTML step all the counts in `html` are 0. |
+| Only data changed | Everything that changed is data of the user's session: the added and removed texts are numbers, dates, times, names or counts, the added and removed elements only hold such data (for example rows of a table), no style changed, and the changed area is where they are. |
 | Changed | Anything else: the layout, the texts of the interface, the styles, the element. |
 | Element missing | See above. |
 | Page not reachable | See above. |
@@ -207,8 +215,8 @@ only the width must be the recorded one.
    parent of the image, at `left: x%`, `top: y%`, `width: width%`,
    `height: height%` of the image. Scroll so both images are in view and take
    a screenshot of this tab. Give the user this picture and, in a few words,
-   what changed: the texts from `comparison.html`, and what you see in the
-   frame. Give both image links too (`previousImageUrl`, `proposedImageUrl`).
+   what changed: the texts, elements and styles from `comparison.html`, and what
+   you see in the frame. Give both image links too (`previousImageUrl`, `proposedImageUrl`).
 2. Manual mode: ask yes or no for this step. A no is `reject_step_update`.
 3. Call `apply_step_update`. `CONFLICT` means the screenshot or the HTML of the
    step was changed after the capture: capture the step again, do not retry.
