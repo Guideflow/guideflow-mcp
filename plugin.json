@@ -13,16 +13,16 @@
       "interface": {
         "displayName": "Guideflow",
         "shortDescription": "Create demos and videos",
-        "longDescription": "Create, edit, publish, share, delete, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your connected Guideflow workspace. Browse folders, tags, demos, and videos; build step-by-step demos with CTAs, overlays, checklists, themes, HTML edits, and in-product step voiceovers and presenter overlays; and edit video timelines with chapters, zooms, effects, captions, and AI narration. Publish demos and rendered product videos, change access by toggling public sharing, setting or clearing link passwords, and managing custom personalized share links, and configure lead-capture forms on demo overlays and Demo Centers with webhook URLs that send submitted leads to your endpoint (plus store optional webhook URLs on overlay surveys). Move demos and videos to trash or permanently delete demos with confirmation, delete or remove steps, timeline clips, demo center items, CTAs, checklist items, effects, step voiceovers, step avatars, custom links, themes, and variables, and review 30-day analytics, sessions, visitors, and leads. Tools cannot make payments or change subscription billing. Your workspace must have MCP enabled, and actions follow your Guideflow role and plan features.",
+        "longDescription": "Create, edit, publish, share, delete, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your connected Guideflow workspace. Browse folders and tags. Add CTAs, overlays, checklists, themes, voiceovers, and AI presenters to demos. Edit video timelines with chapters, zooms, effects, captions, and AI narration. Restore saved demo versions, export demos, and download rendered product videos. Publish demos and videos, change public access, set or clear link passwords, and manage personalized share links. Configure webhooks on demo overlay forms and demo center forms to send leads to an endpoint you choose. Overlay surveys can also store a webhook URL. Move demos and videos to the trash for 30 days. Moving a video to the trash and permanently deleting a demo require confirmation. Remove steps, clips, demo center items, CTAs, checklist items, effects, voiceovers, avatars, custom links, themes, and variables. Review sessions, visitors, leads, and analytics for a date range that defaults to the last 30 days. Tools cannot make payments or change subscription billing. Your workspace must have MCP enabled. Available actions depend on your role and plan.",
         "developerName": "Guideflow",
         "category": "Productivity",
         "capabilities": [
-          "Browse folders, tags, demos, videos, and 30-day analytics, visitors, and leads",
-          "Create and edit demos and demo centers with steps, CTAs, overlays, galleries, and themes",
+          "Browse folders, tags, demos, videos, visitors, and leads, and review analytics for a date range",
+          "Create and edit demos and demo centers with steps, CTAs, overlays, galleries, and themes. Restore saved versions",
           "Patch HTML sandboxes, navigation triggers, and uploaded step assets",
           "Add in-product step voiceovers, subtitles, translations, and step presenter overlays",
           "Edit video timelines with chapters, zooms, effects, captions, and AI narration",
-          "Publish demos and rendered videos, and change public, password, and custom-link access",
+          "Export demos, download rendered videos, publish content, and manage public access, passwords, and share links",
           "Configure lead-capture forms on overlays and Demo Centers that send lead webhooks",
           "Delete or remove demos, videos, steps, clips, items, CTAs, effects, voiceovers, avatars, links, themes, and variables"
         ],

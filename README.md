@@ -6,12 +6,13 @@ For a direct connection, use `https://app.guideflow.com/v1/mcp` as the MCP serve
 
 ## What these tools can do
 
-- **Browse & inspect:** View workspace details, folders, tags, interactive demos, steps, HTML sandboxes, demo centers, video timelines, share settings, and 30-day analytics, sessions, visitors, and captured leads.
-- **Create & edit:** Build and update demos, steps, CTAs, hotspots, overlays, checklists, themes, HTML sandboxes, demo centers, and product video timelines (chapters, zooms, effects, captions, and AI narration). Step voiceovers and presenter overlays attach directly inside your demo steps or video timeline — no standalone AI-generated audio or avatar download links are returned.
-- **Publish & change access:** Publish demos and rendered product videos, turn public sharing on or off, set or clear link passwords, and create, update, enable, disable, or delete custom personalized share links.
-- **Send lead-capture webhooks:** Configure lead-capture forms on demo overlays and Demo Centers with webhook URLs that send submitted visitor leads to your configured endpoint, and store optional webhook URLs on overlay surveys.
-- **Delete or remove content:** Move demos and videos to trash or permanently delete demos with confirmation, and delete or remove steps, timeline clips, demo center items, CTAs, checklist items, effects, step voiceovers, step avatars, custom share links, saved themes, and variables.
-- **No payments or billing changes:** Tools cannot view payment cards, make payments, or change subscription billing.
+- **Browse and inspect.** View workspace details, folders, tags, demos, steps, HTML sandboxes, demo centers, video timelines, sharing settings, sessions, visitors, and captured leads. Analytics cover the last 30 days by default. You can choose a different date range.
+- **Create and edit.** Build demos with CTAs, hotspots, overlays, checklists, themes, and HTML sandboxes. Add voiceovers and AI presenters to demo steps. Edit video timelines with chapters, zooms, effects, captions, and AI narration.
+- **Restore and export.** Restore a demo to a saved version. Export demos as video, GIF, PDF, or HTML and get download links for rendered product videos.
+- **Publish and change access.** Publish demos and rendered product videos, turn public sharing on or off, set or clear link passwords, and create, update, enable, disable, or delete personalized share links.
+- **Send lead data.** Configure webhooks on demo overlay forms and demo center forms to send submitted leads to an endpoint you choose. Overlay surveys can also store a webhook URL.
+- **Delete or remove content.** Move demos and videos to the trash for 30 days. Moving a video to the trash and permanently deleting a demo require confirmation. You can also remove steps, timeline clips, demo center items, CTAs, checklist items, effects, step voiceovers, step avatars, custom share links, saved themes, and variables.
+- **Billing limits.** Tools cannot view payment cards, make payments, or change subscription billing.
 
 ## CLI setup
 
