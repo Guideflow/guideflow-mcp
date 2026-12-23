@@ -126,6 +126,34 @@ Sign in to Guideflow when your browser opens. Select your workspace and approve 
 - “Create an interactive demo named Onboarding Tour with a welcome overlay step.”
 - “Show me my recent Guideflow demos, videos, and 30-day workspace analytics.”
 
+## Skills
+
+### Update a guideflow from the live product
+
+[`skills/update-guideflow`](skills/update-guideflow/SKILL.md) teaches your agent to go through the steps of a guideflow on the live product in your own browser, in their order, and to give each step a new capture of its screen. It starts at once when you ask for an update. You keep looking at your product: the browser window keeps its size and no Guideflow page comes to the front. The agent clicks only the elements of the steps, and asks before a click that looks like it pays, sends, deletes or invites. A no ends the run. It types only the text you gave it and never a password, a code or a card number. It never publishes the guideflow, and every update can be undone.
+
+You need:
+
+- an agent with a browser tool that works in your own browser, for example [Claude in Chrome](https://claude.com/chrome);
+- the [Guideflow extension for Chrome](https://chromewebstore.google.com/detail/guideflow/neabdmkliomokekhgnogbeonopbjmajc) in the same browser;
+- the Admin role in the workspace, and step updates turned on for the workspace. Without them the agent can check the steps and report, but not update them.
+
+Try it: “Check the guideflow Onboarding Tour against the live product and tell me which steps are out of date.”
+
+**Claude Code and Codex CLI.** The skill comes with the plugin. If you installed the plugin before, update it (`/plugin update guideflow@guideflow-marketplace` in Claude Code).
+
+**Claude (web and desktop).** Download the skill as a ZIP file and upload it:
+
+```sh
+mkdir update-guideflow
+curl -fsSL -o update-guideflow/SKILL.md https://raw.githubusercontent.com/Guideflow/guideflow-mcp/main/skills/update-guideflow/SKILL.md
+zip -r update-guideflow.zip update-guideflow
+```
+
+Then open **Customize → Skills → + → Upload a skill** and choose `update-guideflow.zip`. **Code execution and file creation** must be on in **Settings → Capabilities**. [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
+
+**Other agents.** Put [`SKILL.md`](skills/update-guideflow/SKILL.md) into `update-guideflow/` in the skills folder of your agent, for example `~/.claude/skills/update-guideflow/SKILL.md`.
+
 ## Help and license
 
 If your workspace is missing, ask your workspace admin to check that you have access and MCP is enabled.
