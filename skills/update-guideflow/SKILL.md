@@ -150,8 +150,8 @@ captured, and such a step can only be checked by eye.
      are;
    - `screenshot.sameDensity` is `false` when the step was recorded on a screen
      with another pixel density (for example Retina against a normal monitor).
-     The comparison is rough then: it can miss a small change, and a
-     `changedPercent` below 1 can be false. Look at both screenshots too, decide
+     The comparison is rough then: it can miss a small change, and it can show
+     a change of a few percent that is not there. Look at both screenshots too, decide
      by what you see, and say so;
    - `screenshot` or `html` itself is `null` when it could not be compared: then
      decide this part by eye and say so. It does not mean "no change".
