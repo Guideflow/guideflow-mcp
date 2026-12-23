@@ -130,7 +130,7 @@ Sign in to Guideflow when your browser opens. Select your workspace and approve 
 
 ### Update a guideflow from the live product
 
-[`skills/update-guideflow`](skills/update-guideflow/SKILL.md) teaches your agent to go through the steps of a guideflow on the live product in your own browser, in their order, and to update the steps that changed. Guideflow compares each new capture with the step by pixels and by HTML, so the result does not depend on how well your model sees. Choose the manual mode to say yes or no to each change, or the automatic mode to get all changes in one report at the end. Either way the agent asks before every click in your product, never types into it, never publishes the guideflow, and every update can be undone.
+[`skills/update-guideflow`](skills/update-guideflow/SKILL.md) teaches your agent to go through the steps of a guideflow on the live product in your own browser, in their order, and to update the steps that changed. Guideflow compares each new capture with the step by pixels and by HTML, so the result does not depend on how well your model sees. Choose the manual mode to say yes or no to each change, or the automatic mode to get all changes in one report at the end. Before the start the agent lists the clicks it will make in your product, the clicks of the recording. In the automatic mode one yes covers the list; in the manual mode it also asks before each click. A no ends the run. It types only the text you gave it and never a password, a code or a card number. It never publishes the guideflow, and every update can be undone.
 
 You need:
 

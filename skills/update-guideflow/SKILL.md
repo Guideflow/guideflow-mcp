@@ -27,13 +27,21 @@ every Guideflow call.
 ## Rules
 
 - Work only on the guideflow the user named.
-- **Never click in the product without a yes for that click.** A click in the
-  live product does what it does for real: it can save, send, pay or delete.
-  This is true in both modes (section 0). Ask before every click, name the
-  element and the page, and say what the click is likely to do.
-- Never type into the product. Not a password, not a code, not form data. When
-  a step needs text in a field, ask the user to type it and to tell you when it
-  is done.
+- **Click in the product only what the user said yes to.** A click in the live
+  product does what it does for real: it can save, send, pay or delete. The
+  clicks of the recording are the elements of the steps, one click per step.
+  You list them before the start (section 0). In automatic mode the yes to
+  that list covers them all. In manual mode you also ask before every click.
+  A click on anything else needs its own yes in both modes: name the element
+  and the page, and say what the click is likely to do.
+- **A no to a click ends the run.** Do not go around the click by opening the
+  next step's address: the state of the earlier steps would be lost. Clean up
+  and report (section 6).
+- **Type only text the user gave you for that field.** When a step needs text
+  in a field, ask the user for the value, or use the one they gave at the
+  start. Never type a password, a one-time code, a card or bank number, or the
+  number of an identity document: ask the user to type these and to tell you
+  when it is done.
 - Never call `publish_guideflow`. The user reviews and publishes.
 - Send edits to one guideflow one at a time. Wait for each call to finish.
 - Do not start a recording with the Guideflow extension. The one exception is
@@ -53,12 +61,16 @@ every Guideflow call.
 
 ## 0. Ask first
 
-Before anything else, tell the user these things and ask two questions in one
+Read the guideflow first (section 1): this changes nothing. Then, before you
+open the product, tell the user these things and ask two questions in one
 message:
 
 - You will go through the steps in their order, as a person would. To get
-  from one step to the next you click the element of the step, and you ask
-  before every click.
+  from one step to the next you click the element of the step. List these
+  clicks: the step, the text of the element and its page. Mark the clicks
+  whose element looks like it saves, sends, pays or deletes (for example
+  "Save", "Send", "Pay", "Delete", "Invite"). List the fields that need text
+  too, and ask for their values.
 - For each step the Guideflow extension makes a capture: the browser window
   gets the size the step was recorded at for a few seconds and then goes back.
   The mark of the browser agent on the page is hidden for those seconds.
@@ -67,9 +79,11 @@ message:
 
 1. **Mode.** *Manual*: for each changed step you show the change and the user
    says yes or no. *Automatic*: you apply the updates of changed steps
-   yourself and show all of them at the end. Clicks need a yes in both modes.
-2. **Start.** May you start? An earlier "update this guideflow" is not a yes
-   to the points above.
+   yourself and show all of them at the end, and the yes to the start is the
+   yes to every click of the list. In manual mode you ask before each click.
+2. **Start.** May you start, with these clicks? An earlier "update this
+   guideflow" is not a yes to the points above. The user can take a click out
+   of the list: the run then ends before that click.
 
 If the user does not choose, use the manual mode.
 
@@ -102,11 +116,12 @@ step, and when the way through the steps is broken (see below).
       is broken: say so, and ask if you may open the step's address directly.
       Say that the state of the earlier steps can then be missing.
    3. Find the element (section 2.1) and check the step (section 3).
-   4. Go to the next step: ask for a yes to click this step's element, then
-      click it once, on the element you found. If the user says no, open the
-      next step's address directly, and say in the report that this step was
-      reached without the click. If the next step needs text in a field, ask
-      the user to type it (Rules).
+   4. Go to the next step: click this step's element once, on the element you
+      found. In manual mode ask for a yes first. The click must be the one of
+      your list: when the element you found has another text or stands on
+      another page than you listed, ask again. A no ends the run (Rules). If
+      the next step needs text in a field, type the value the user gave for
+      it, or ask the user to type it (Rules).
 3. Keep the product tab: the capture page (section 4) brings its own tab to
    the front, so switch back to the product tab before the next click.
 
