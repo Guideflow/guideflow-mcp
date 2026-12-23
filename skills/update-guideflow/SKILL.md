@@ -148,6 +148,11 @@ captured, and such a step can only be checked by eye.
      CSS property, its value before and after). A list has at most 30 items; the
      counts (`addedTextCount`, `changedStyleCount` and so on) say how many there
      are;
+   - `screenshot.sameDensity` is `false` when the step was recorded on a screen
+     with another pixel density (for example Retina against a normal monitor).
+     The comparison is rough then: it can miss a small change, and a
+     `changedPercent` below 1 can be false. Look at both screenshots too, decide
+     by what you see, and say so;
    - `screenshot` or `html` itself is `null` when it could not be compared: then
      decide this part by eye and say so. It does not mean "no change".
    - When only `changedStyles` has items and `screenshot.changedArea` is `null`,
@@ -157,7 +162,7 @@ captured, and such a step can only be checked by eye.
 
 | Result | When |
 |---|---|
-| Up to date | `screenshot.changedArea` is `null`, and for an HTML step all the counts in `html` are 0. |
+| Up to date | `screenshot.changedArea` is `null` (with `sameDensity: false`: you see no change in the screenshots), and for an HTML step all the counts in `html` are 0. |
 | Only data changed | Everything that changed is data of the user's session: the added and removed texts are numbers, dates, times, names or counts, the added and removed elements only hold such data (for example rows of a table), no style changed, and the changed area is where they are. |
 | Changed | Anything else: the layout, the texts of the interface, the styles, the element. |
 | Element missing | See above. |
