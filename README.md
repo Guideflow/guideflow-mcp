@@ -11,7 +11,7 @@ For a direct connection, use `https://app.guideflow.com/v1/mcp` as the MCP serve
 - **Restore and export.** Restore a demo to a saved version. Export demos as video, GIF, PDF, or HTML and get download links for rendered product videos.
 - **Publish and change access.** Publish demos and rendered product videos, turn public sharing on or off, set or clear link passwords, and create, update, enable, disable, or delete personalized share links.
 - **Send lead data.** Configure webhooks on demo overlay forms and demo center forms to send submitted leads to an endpoint you choose. Overlay surveys can also store a webhook URL.
-- **Delete or remove content.** Move demos and videos to the trash for 30 days. Moving a video to the trash and permanently deleting a demo require confirmation. You can also remove steps, timeline clips, demo center items, CTAs, checklist items, effects, step voiceovers, step avatars, custom share links, saved themes, and variables.
+- **Delete or remove content.** You can recover demos and videos from the trash for 30 days. To move a video to the trash with `delete_video`, your MCP client must send `confirm: true`. For `delete_guideflow`, the client only needs this flag for permanent deletion (`permanent: true`). Whether you see a confirmation prompt depends on your client. You can also remove steps, timeline clips, demo center items, CTAs, checklist items, effects, step voiceovers, step avatars, custom share links, saved themes, and variables.
 - **Billing limits.** Tools cannot view payment cards, make payments, or change subscription billing.
 
 ## CLI setup
