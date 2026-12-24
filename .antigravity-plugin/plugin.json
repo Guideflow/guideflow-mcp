@@ -3,7 +3,7 @@
   "name": "guideflow",
   "displayName": "Guideflow",
   "version": "0.1.0",
-  "description": "Create, edit, share, and analyze interactive demos, HTML sandboxes, demo centers, and product videos in your connected Guideflow workspace.",
+  "description": "Create, edit, publish, delete, and analyze Guideflow demos, sandboxes, demo centers, and videos; change public/password access and share links; configure lead webhooks; and view leads.",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
     "Which Guideflow workspace am I connected to, and what folders do I have?",
