@@ -136,9 +136,9 @@ You need:
 
 - an agent with a browser tool that works in your own browser, for example [Claude in Chrome](https://claude.com/chrome);
 - the [Guideflow extension for Chrome](https://chromewebstore.google.com/detail/guideflow/neabdmkliomokekhgnogbeonopbjmajc) in the same browser;
-- the Admin role in the workspace, and step updates turned on for the workspace. Without them the agent can check the steps and report, but not update them.
+- the Admin role in the workspace, and step updates turned on for the workspace. Without them the agent cannot update the steps.
 
-Try it: “Check the guideflow Onboarding Tour against the live product and tell me which steps are out of date.”
+Try it: “Update the guideflow Onboarding Tour from the live product.”
 
 **Claude Code and Codex CLI.** The skill comes with the plugin. If you installed the plugin before, update it (`/plugin update guideflow@guideflow-marketplace` in Claude Code).
 
