@@ -12,8 +12,8 @@ guideflow, start at once: do not ask for a mode or for a yes to start.
 You need two things. If one is missing, say so and stop.
 
 - The **Guideflow MCP connector** with `get_workspace`, `list_steps`,
-  `get_step`, `get_step_update`, `apply_step_update` and `undo_step_update`.
-  The step update tools are for admins of a workspace with step updates.
+  `get_step` and `undo_step_update`. Step updates are for admins of a
+  workspace with step updates.
 - A **browser tool** that can open pages in the user's browser, click and run
   JavaScript on a page. The user must have the Guideflow extension in this
   browser.
@@ -72,7 +72,7 @@ step, and when the way through the steps is broken (see below).
       (the path, without the query). If it is not, the way through the steps
       is broken: open the step's address directly and say so in the report.
    3. Find the element (section 2.1).
-   4. Capture the step and apply the update (sections 3 and 4).
+   4. Capture the step (section 3). The step is updated by the capture.
    5. Go to the next step: click this step's element once (Rules). If the next
       step needs text in a field, type the value the user gave for it, or ask
       the user to type it.
@@ -101,7 +101,12 @@ captured.
 The Guideflow extension captures the product tab with the user's own session:
 the screenshot, the description of the element and, for a step recorded as
 HTML, a new snapshot of the page. The window keeps its size: the step takes
-the size the page has. The result is a proposal with a number.
+the size the page has. The step gets the capture at once: there is nothing to
+apply and nothing to compare. The result is an update with a number.
+
+The extension takes the screenshot through the Chrome debugger, only for that
+moment. Chrome can show a "started debugging this browser" bar for a moment:
+this is expected.
 
 1. Open the capture page of Guideflow in a **background tab**, and keep the
    product tab in front:
@@ -115,27 +120,23 @@ the size the page has. The result is a proposal with a number.
    `data-testid="start-capture"` and click it. `capture-bad-link` means the
    address is wrong.
 3. With JavaScript in that tab: read `data-status` of
-   `data-testid="capture-status"`: `capturing`, then `proposed` or `failed`.
+   `data-testid="capture-status"`: `capturing`, then `updated` or `failed`.
    It takes about 10 seconds; stop waiting after 2 minutes.
    - `failed`: read `data-testid="capture-failure"`. The step is not updated;
      put the text into the report. Do not press the button again.
-   - `proposed`: read the number in `data-testid="proposal-id"`.
+   - `updated`: the step has the new capture. Read the number of the update in
+     `data-testid="update-id"` and keep it: it is needed for an undo.
 
-## 4. Apply the update
+Do not compare the old and the new screen and do not ask before a capture.
 
-1. Call `apply_step_update` with the number, at once. Do not compare the old
-   and the new screen and do not ask.
-2. `CONFLICT` means the step was changed after the capture: capture the step
-   again, once.
-3. Keep the number of every applied update: it is needed for an undo.
+## 4. Put a step back
 
-### Put a step back
-
-Only when the user asks, and only for an applied update.
+Only when the user asks.
 
 1. Call `undo_step_update` with the number of the update.
-2. `CONFLICT` means the step was changed after the update. Say so and leave the
-   step as it is.
+2. `CONFLICT` means the step was changed after the update, by a person or by a
+   newer update. Say so and leave the step as it is. When a step was updated
+   several times, undo the newest update first.
 
 If a call fails, say which call and which error. Do not retry the same call
 more than once.
