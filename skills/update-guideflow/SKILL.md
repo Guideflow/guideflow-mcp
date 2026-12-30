@@ -92,6 +92,21 @@ exactly one element. When no try gives exactly one element, the step is not
 updated: the result is "Element missing". Go on with the next step by its
 address.
 
+Prefer the control the visitor clicks over a container around it. When the
+element you found is a large wrapper (it covers more than a third of the
+window, or has `aria-hidden="true"` or `tabindex="-1"`), look inside the same
+block for a visible button or link:
+
+- first one whose visible text is the text of the step's CTA
+  (`details.ctas[0].text`, without the HTML tags);
+- then one with the same `href` as the recorded element;
+- then, when the block has one main button, that button.
+
+Take it only when exactly one visible element matches, and use its selector
+for the capture. When none matches, capture the wrapper and say so in the
+report. If the text of the CTA no longer names anything on the page, say which
+buttons the block has now and ask which one the step is for.
+
 Keep the selector that found it: the capture needs it. It must find the
 element in the main page: an element inside a frame or a shadow root cannot be
 captured.
